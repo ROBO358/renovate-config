@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for ROBO358 homelab repositories",
+  "extends": [
+    "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "minimumReleaseAge": "7 days",
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  },
+  "kubernetes": {
+    "managerFilePatterns": ["/(^|/)manifests/.+\\.ya?ml$/"]
+  },
+  "packageRules": [
+    {
+      "description": "Built by each repository's own workflow, which also bumps the tag",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/robo358/**"],
+      "enabled": false
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Cluster components expect upgrades through the latest patch of every minor; Longhorn rejects skipped minors",
+      "matchManagers": ["flux"],
+      "separateMinorPatch": true,
+      "separateMultipleMinor": true
+    },
+    {
+      "description": "Pinning only freezes what the tag already resolves to",
+      "matchUpdateTypes": ["pinDigest"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "GHCR and Quay expose no release timestamp, so the default timestamp-required would hold these updates forever",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**", "quay.io/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
+  ]
+}
