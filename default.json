@@ -8,38 +8,74 @@
   ],
   "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
-    "labels": ["security"]
+    "labels": [
+      "security"
+    ]
   },
   "kubernetes": {
-    "managerFilePatterns": ["/(^|/)manifests/.+\\.ya?ml$/"]
+    "managerFilePatterns": [
+      "/(^|/)manifests/.+\\.ya?ml$/"
+    ]
   },
   "packageRules": [
     {
       "description": "Built by each repository's own workflow, which also bumps the tag",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/robo358/**"],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/robo358/**"
+      ],
       "enabled": false
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
     },
     {
       "description": "Cluster components expect upgrades through the latest patch of every minor; Longhorn rejects skipped minors",
-      "matchManagers": ["flux"],
+      "matchManagers": [
+        "flux"
+      ],
       "separateMinorPatch": true,
       "separateMultipleMinor": true
     },
     {
       "description": "Pinning only freezes what the tag already resolves to",
-      "matchUpdateTypes": ["pinDigest"],
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
       "minimumReleaseAge": null
     },
     {
       "description": "GHCR and Quay expose no release timestamp, so the default timestamp-required would hold these updates forever",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/**", "quay.io/**"],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/**",
+        "quay.io/**"
+      ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Without release timestamps the 7-day wait cannot be enforced; check the upstream release date before approving",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/**",
+        "quay.io/**"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "dependencyDashboardApproval": true
     }
   ]
 }
