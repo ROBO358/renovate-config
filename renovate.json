@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>ROBO358/renovate-config"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Renovate version run by the workflow",
+      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yml$/"],
+      "matchStrings": ["renovate-version: (?<currentValue>\\S+)"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "renovatebot/renovate"
+    }
+  ]
+}
