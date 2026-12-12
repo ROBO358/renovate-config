@@ -1,14 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>ROBO358/renovate-config"],
+  "extends": [
+    "local>ROBO358/renovate-config"
+  ],
   "customManagers": [
     {
       "customType": "regex",
       "description": "Renovate version run by the workflow",
-      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yml$/"],
-      "matchStrings": ["renovate-version: (?<currentValue>\\S+)"],
+      "managerFilePatterns": [
+        "/^\\.github/workflows/renovate\\.yml$/"
+      ],
+      "matchStrings": [
+        "renovate-version: (?<currentValue>\\S+)"
+      ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "renovatebot/renovate"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The renovate-version regex manager tracks GitHub releases, which carry timestamps; the built-in GHCR lookup has none and would skip the 7-day wait for the runner itself",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/renovatebot/renovate"
+      ],
+      "enabled": false
     }
   ]
 }
