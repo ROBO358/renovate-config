@@ -2,9 +2,10 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "platform": "github",
   "autodiscover": true,
-  "autodiscoverFilter": ["ROBO358/*"],
+  "autodiscoverFilter": [
+    "ROBO358/*"
+  ],
   "onboarding": false,
   "requireConfig": "required",
-  "platformCommit": "enabled",
-  "dryRun": "full"
+  "platformCommit": "enabled"
 }
