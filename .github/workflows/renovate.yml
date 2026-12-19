@@ -33,4 +33,4 @@ jobs:
         with:
           configurationFile: runner.json
           token: ${{ steps.app-token.outputs.token }}
-          renovate-version: 45.15.6
+          renovate-version: 45.30.9
