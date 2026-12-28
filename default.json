@@ -31,6 +31,12 @@
       "separateMultipleMinor": true
     },
     {
+      "description": "This chart bumps its minor for every dependency and has upgrade steps only for majors, so one pull request to the newest version is enough",
+      "matchPackageNames": ["kube-prometheus-stack"],
+      "separateMinorPatch": false,
+      "separateMultipleMinor": false
+    },
+    {
       "description": "Pinning only freezes what the tag already resolves to",
       "matchUpdateTypes": ["pinDigest"],
       "minimumReleaseAge": null
@@ -46,6 +52,13 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/**", "quay.io/**"],
       "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Tags like latest and stable have no release date, and weekly rebuilds restart the 7-day wait, so digest updates would be held forever; approve them on the dashboard instead",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": null,
       "dependencyDashboardApproval": true
     }
   ]
